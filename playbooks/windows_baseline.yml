@@ -1,0 +1,19 @@
+---
+- name: Enforce Windows Server security & time baseline
+  hosts: windows_ad:windows_hyperv
+  gather_facts: true
+  tasks:
+    - name: Ensure Windows Defender real-time protection is enabled
+      ansible.windows.win_powershell:
+        script: |
+          $mp = Get-MpPreference
+          if ($mp.DisableRealtimeMonitoring) {
+            Set-MpPreference -DisableRealtimeMonitoring $false
+            $Ansible.Changed = $true
+          }
+
+    - name: Verify W32Time service is running
+      ansible.windows.win_service:
+        name: W32Time
+        start_mode: auto
+        state: started

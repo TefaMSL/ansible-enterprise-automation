@@ -1,0 +1,6 @@
+hostname,ip,group,os,port
+lab-web-01,192.0.2.21,linux_web,ubuntu,22
+lab-vpn-01,192.0.2.22,linux_vpn,ubuntu,22
+dc-01,198.51.100.10,windows_ad,windows,5986
+hv-node-01,198.51.100.20,windows_hyperv,windows,5986
+core-sw-01,203.0.113.10,network_cisco,ios,22

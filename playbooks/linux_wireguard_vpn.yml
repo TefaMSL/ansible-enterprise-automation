@@ -1,0 +1,27 @@
+---
+- name: Deploy and harden WireGuard VPN gateway
+  hosts: linux_vpn
+  become: true
+  vars:
+    wg_port: 51820
+  tasks:
+    - name: Install WireGuard and UFW
+      ansible.builtin.apt:
+        name:
+          - wireguard
+          - ufw
+        state: present
+        update_cache: true
+
+    - name: Enable IPv4 packet forwarding
+      ansible.posix.sysctl:
+        name: net.ipv4.ip_forward
+        value: "1"
+        sysctl_set: true
+        reload: true
+
+    - name: Allow WireGuard UDP port in UFW
+      community.general.ufw:
+        rule: allow
+        port: "{{ wg_port }}"
+        proto: udp
